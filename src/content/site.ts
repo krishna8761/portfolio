@@ -126,8 +126,8 @@ export const projects: Project[] = [
     summary: "A garden resort on the Bhopal bypass, given a website that answers what guests used to call to ask, and takes the booking request itself.",
     media: video("meena-paradise"),
     cardImage: {
-      src: "/work/thumb/meena-paradise-card.jpg",
-      alt: "Meena Paradise website: the pool lit up after dark, under the word Swim",
+      src: "/work/thumb/meena-paradise-intro.jpg",
+      alt: "Meena Paradise website: a room photo above the heading Your garden escape in Bhopal",
     },
     live: "https://themeenaparadise.in/",
     problem:
@@ -156,9 +156,8 @@ export const projects: Project[] = [
     summary: "A studio website where clients save the rooms they love, then arrive at a consultation the studio has already prepared for.",
     media: video("design-to-order"),
     cardImage: {
-      src: "/work/thumb/design-to-order-card.jpg",
-      alt: "Tula studio website: a dark oak library with a paper pendant lamp",
-      focus: "0% 50%",
+      src: "/work/thumb/design-to-order-feature.jpg",
+      alt: "Tula studio website: the Courtyard House feature, a dark oak library with a paper pendant lamp",
     },
     problem:
       "Interior studios spend their first meetings working out taste: flipping through references, guessing at budgets, chasing leads who went quiet after the proposal. The real design work starts a visit too late.",
