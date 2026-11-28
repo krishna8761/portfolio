@@ -1,55 +1,40 @@
 import s from "./Loader.module.css";
+import { SIGNATURE } from "./signature";
 
-// One lead, followed through the system to the result. Each word lines up with a tick on the track.
-const steps = ["Lead", "Replied", "Followed up", "Booked", "Paid."];
+// Pen timing: strokes are written one after another at an even speed, with a short lift between them.
+const START = 0.25; // s
+const WRITE = 1.75; // s for the whole signature, excluding lifts
+const LIFT = 0.07; // s between strokes
+const total = SIGNATURE.strokes.reduce((a, st) => a + st.len, 0);
+let at = START;
+const timed = SIGNATURE.strokes.map((st) => {
+  const dur = (st.len / total) * WRITE;
+  const t = { ...st, delay: at, dur };
+  at += dur + LIFT;
+  return t;
+});
 
 /**
- * First-load intro. Pure CSS, so it plays before hydration and exits on its own even if JS fails.
+ * First-load intro: the founder's signature writes itself, then the panel lifts away.
+ * Pure CSS, so it plays before hydration and exits on its own even if JS fails.
  * Skipped for reduced motion and in-site arrivals (html.no-intro, set in <head>).
  */
 export default function Loader() {
   return (
     <div className={s.loader} aria-hidden>
       <div className={s.inner}>
-        <div className={`${s.top} t-meta`}>
-          <span>Monark Studio</span>
-          <span className={s.stage}>
-            <span className={s.mask}>
-              <span className={s.stack}>
-                {steps.map((_, i) => (
-                  <span key={i}>{String(i + 1).padStart(2, "0")}</span>
-                ))}
-              </span>
-            </span>
-            <span className="muted">&nbsp;/ 05</span>
-          </span>
-        </div>
-
-        <div className={s.word}>
-          <span className={s.mask}>
-            <span className={s.stack}>
-              {steps.map((w) => (
-                <span key={w}>{w}</span>
-              ))}
-            </span>
-          </span>
-        </div>
-
-        <div className={s.bottom}>
-          <div className={s.track}>
-            <span className={s.fill} />
-            {steps.map((w, i) => (
-              <span key={w} className={s.tick} style={{ left: i === 4 ? "calc(100% - 1px)" : `${i * 25}%`, animationDelay: `${0.1 + i * 0.41}s` }} />
-            ))}
-            <span className={s.run}>
-              <span className={s.dot} />
-            </span>
-          </div>
-          <div className={`${s.ends} t-meta muted`}>
-            <span>Lead in</span>
-            <span>Revenue out</span>
-          </div>
-        </div>
+        <svg className={s.sig} viewBox={SIGNATURE.viewBox} fill="none">
+          {timed.map((st, i) => (
+            <path
+              key={i}
+              d={st.d}
+              pathLength={1}
+              strokeWidth={SIGNATURE.width}
+              style={{ animationDelay: `${st.delay.toFixed(3)}s`, animationDuration: `${st.dur.toFixed(3)}s` }}
+            />
+          ))}
+        </svg>
+        <p className={`${s.name} t-meta`}>Monark Studio</p>
       </div>
     </div>
   );

@@ -9,7 +9,7 @@
  * otherwise play behind it wait until then.
  */
 
-export const INTRO_MS = 2200;
+export const INTRO_MS = 2650;
 
 export const introScript = `try{var d=document.documentElement,r=document.referrer;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(r&&new URL(r).host===location.host))d.classList.add('no-intro');else d.classList.add('intro')}catch(e){document.documentElement.classList.add('no-intro')}`;
 
