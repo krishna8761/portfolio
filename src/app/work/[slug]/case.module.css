@@ -32,6 +32,11 @@
   }
 }
 
+/* A narrated film keeps its own 16:9 frame */
+.cover.filmCover {
+  aspect-ratio: 16 / 9;
+}
+
 .factsRow {
   padding-top: 20px;
 }

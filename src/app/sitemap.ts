@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/content/site";
+import { projects, thumbFor } from "@/content/site";
 import { abs } from "@/lib/seo";
 
 // Bump when content meaningfully changes; search engines use it to decide what to re-crawl.
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
-      ...(p.media.kind === "video" ? { images: [abs(`/work/thumb/${p.media.slug}-desktop.jpg`)] } : {}),
+      ...(thumbFor(p) ? { images: [abs(thumbFor(p)!)] } : {}),
     })),
   ];
 }

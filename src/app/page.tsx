@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function Home() {
   const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
-  const [a, b, c, d] = ["choukhatt", "rezzzor", "design-to-order", "nixiv"].map(pick);
+  const [a, b, c, d] = ["meena-paradise", "guest-reviews", "design-to-order", "petal-polish"].map(pick);
   const diagnostic = engagements[0];
 
   return (
