@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMeta({
 
 export default function Home() {
   const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
-  const [a, b, c, d] = ["choukhatt", "rezzzor", "design-to-order", "nixiv"].map(pick);
+  const [a, b, c, d] = ["meena-paradise", "guest-reviews", "design-to-order", "petal-polish"].map(pick);
   const diagnostic = engagements[0];
 
   return (
@@ -70,13 +70,13 @@ export default function Home() {
 
         <div className={`${s.workGrid} grid`}>
           <div className={s.w1}>
-            <WorkCard project={a} ratio="tall" />
+            <WorkCard project={a} ratio="landscape" />
           </div>
           <div className={s.w2}>
             <WorkCard project={b} ratio="landscape" />
           </div>
           <div className={s.w3}>
-            <WorkCard project={c} ratio="portrait" />
+            <WorkCard project={c} ratio="landscape" />
           </div>
           <div className={s.w4}>
             <WorkCard project={d} ratio="landscape" />

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Label from "@/components/Label";
 import ProjectMedia from "@/components/ProjectMedia";
 import SiteVideo from "@/components/SiteVideo";
-import { projects } from "@/content/site";
+import { projects, thumbFor } from "@/content/site";
 import s from "./case.module.css";
 import Motion from "@/components/Motion";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -29,7 +29,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
     // Keep within ~155 characters so search results show it whole.
     description: clip(`${p.summary} ${p.sector}, ${p.year}.`, 155),
     path: `/work/${p.slug}`,
-    image: p.media.kind === "video" ? `/work/thumb/${p.media.slug}-desktop.jpg` : undefined,
+    image: thumbFor(p),
   });
 }
 
@@ -41,7 +41,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   const next = projects[(i + 1) % projects.length];
 
   const facts = [
-    ["Type", p.kind === "System" ? "Automation system" : "Website"],
+    ["Type", p.kind === "System" ? "Custom system" : "Website"],
     ["Sector", p.sector],
     ["Scope", p.scope.join(", ")],
     ["Year", String(p.year)],
@@ -70,7 +70,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             genre: p.sector,
             keywords: p.scope.join(", "),
             creator: { "@id": `${abs("/")}#organization` },
-            ...(p.media.kind === "video" ? { image: abs(`/work/thumb/${p.media.slug}-desktop.jpg`) } : {}),
+            ...(thumbFor(p) ? { image: abs(thumbFor(p)!) } : {}),
           }}
         />
         <h1 className={`${s.title} t-mega`} data-lines>
@@ -82,7 +82,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       </header>
 
       {/* Cover: desktop recording on wide screens, phone recording on phones */}
-      <div className={`${s.cover} media`} data-img data-parallax={p.media.kind === "video" || undefined}>
+      <div className={`${s.cover} ${p.media.kind === "film" ? s.filmCover : ""} media`} data-img data-parallax={p.media.kind === "video" || undefined}>
         {p.media.kind === "video" ? (
           <>
             <div className={s.onDesktop}>

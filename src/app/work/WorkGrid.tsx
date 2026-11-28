@@ -7,7 +7,8 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import s from "./work.module.css";
 
 const filters: ("All" | Discipline)[] = ["All", "Platforms", "Automation", "Brand"];
-const ratios = ["portrait", "landscape", "landscape", "portrait"] as const;
+// Every card shows the desktop screen whole: wide frames, no phone placeholders.
+const ratios = ["landscape"] as const;
 
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<(typeof filters)[number]>("All");

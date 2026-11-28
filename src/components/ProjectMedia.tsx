@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/content/site";
+import FilmPlayer from "./FilmPlayer";
 import SiteVideo from "./SiteVideo";
 import SystemFlow from "./SystemFlow";
 import s from "./ProjectMedia.module.css";
@@ -13,9 +14,17 @@ type Props = {
   sizes?: string;
 };
 
-/** The visual for a project: its site thumbnail or recording, or a system diagram. */
+/** The visual for a project: its site thumbnail or recording, a narrated film, or a system diagram. */
 export default function ProjectMedia({ project, variant, large, still, sizes = "(min-width: 900px) 50vw, 100vw" }: Props) {
   if (project.media.kind === "flow") return <SystemFlow title={project.title} steps={project.media.steps} large={large} />;
+  if (project.media.kind === "film") {
+    if (!still) return <FilmPlayer slug={project.media.slug} label={`${project.title}, explained in a short narrated film`} className={s.film} />;
+    return (
+      <div className={s.desk}>
+        <Image src={`/work/thumb/${project.media.slug}-film.jpg`} alt={`A frame from the ${project.title} film`} fill sizes={sizes} className={s.poster} />
+      </div>
+    );
+  }
   if (still) {
     const src = `/work/thumb/${project.media.slug}-${variant}.jpg`;
     if (variant === "mobile") {

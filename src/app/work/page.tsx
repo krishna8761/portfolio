@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = pageMeta({
   title: "Work",
   description:
-    "Selected work by Monark Studio: custom systems that capture leads and run follow-ups, plus e-commerce and booking websites built to sell.",
+    "Selected work by Monark Studio: a live resort website, a restaurant review system, a client system for interior studios, and concept sites.",
   path: "/work",
 });
 

@@ -32,6 +32,11 @@
   }
 }
 
+/* A narrated film keeps its own 16:9 frame */
+.cover.filmCover {
+  aspect-ratio: 16 / 9;
+}
+
 .factsRow {
   padding-top: 20px;
 }
@@ -85,6 +90,12 @@
 .desk {
   position: relative;
   aspect-ratio: 16 / 9;
+}
+
+/* A recording wider than 16:9 is shown whole, never cropped at the sides */
+.desk video {
+  object-fit: contain;
+  background: var(--paper-2);
 }
 
 .phone {

@@ -24,8 +24,9 @@
   aspect-ratio: 3 / 4;
 }
 
+/* Matches the desktop captures (16:9), so a site screen is never cropped */
 .landscape {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 
 /* System diagrams need height for their steps on narrow screens */

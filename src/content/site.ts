@@ -82,6 +82,7 @@ export type Discipline = "Platforms" | "Automation" | "Brand";
 
 export type Media =
   | { kind: "video"; slug: string } // thumb: /work/thumb/<slug>-{desktop,mobile}.jpg · video: /work/video/<slug>-{desktop,mobile}.mp4
+  | { kind: "film"; slug: string } // narrated explainer: /work/film/<slug>.mp4, poster /work/thumb/<slug>-film.jpg
   | { kind: "flow"; steps: string[] }; // drawn system diagram for back-end work
 
 export type Project = {
@@ -105,33 +106,151 @@ export type Project = {
 
 const video = (slug: string): Media => ({ kind: "video", slug });
 
+/** The image that represents a project in search results and share cards. */
+export function thumbFor(p: Project): string | undefined {
+  if (p.media.kind === "video") return `/work/thumb/${p.media.slug}-desktop.jpg`;
+  if (p.media.kind === "film") return `/work/thumb/${p.media.slug}-film.jpg`;
+  return undefined;
+}
+
 export const projects: Project[] = [
+  {
+    slug: "meena-paradise",
+    title: "Meena Paradise",
+    kind: "Site",
+    status: "Client site · live",
+    sector: "Hospitality · Resort",
+    year: 2026,
+    disciplines: ["Platforms"],
+    scope: ["Web design", "Booking requests", "Local SEO setup", "Development"],
+    summary: "A garden resort on the Bhopal bypass, given a website that answers what guests used to call to ask, and takes the booking request itself.",
+    media: video("meena-paradise"),
+    cardImage: {
+      src: "/work/thumb/meena-paradise-intro.jpg",
+      alt: "Meena Paradise website: a room photo above the heading Your garden escape in Bhopal",
+    },
+    live: "https://themeenaparadise.in/",
+    problem:
+      "Every booking at Meena Paradise started with a phone call: what the rooms cost, whether couples are allowed, when the pool is open. Guests searching online found no site at all, so they called somewhere else.",
+    interventions: [
+      { title: "Answers up front", body: "Room types and nightly rates, house rules, pool hours and amenities, all on the first scroll." },
+      { title: "Booking requests that land", body: "Dates, guests and room go straight into the hotel's own sheet, with an email to the owner and to the guest." },
+      { title: "Found on Google", body: "Hotel schema, a sitemap, fast images and a corrected Google listing, so the resort shows up when people search nearby." },
+      { title: "Call or WhatsApp", body: "Every screen has a way to book or ask, for guests who would still rather talk." },
+    ],
+    specs: [
+      { value: "10", label: "Rooms, prices published" },
+      { value: "92", label: "Mobile PageSpeed score" },
+      { value: "1", label: "Form, straight to the owner" },
+    ],
+  },
   {
     slug: "design-to-order",
     title: "Design-to-Order",
     kind: "System",
-    status: "In development · for an architecture studio",
-    sector: "Architecture · Client experience",
+    status: "Concept system · for interior & architecture studios",
+    sector: "Interiors · Client experience",
     year: 2026,
     disciplines: ["Automation", "Platforms"],
-    scope: ["Client portal", "Mood boards", "WhatsApp automation", "Dashboard"],
-    summary: "A client portal where buyers browse the catalogue, build a mood board and share it with the studio — and arrive to a visit that's already prepared.",
-    media: {
-      kind: "flow",
-      steps: ["Browse the catalogue", "Build a mood board", "Share with the studio", "Visit booked + WhatsApp", "Follow-ups run themselves", "Client dashboard & report"],
+    scope: ["Portfolio site", "Taste boards", "Consultation booking", "Studio console", "WhatsApp follow-ups"],
+    summary: "A studio website where clients save the rooms they love, then arrive at a consultation the studio has already prepared for.",
+    media: video("design-to-order"),
+    cardImage: {
+      src: "/work/thumb/design-to-order-feature.jpg",
+      alt: "Tula studio website: the Courtyard House feature, a dark oak library with a paper pendant lamp",
     },
     problem:
-      "An architecture studio's first meetings were spent working out taste: flipping through samples, guessing at references, rebooking when a client wasn't ready. The real design work started a visit too late.",
+      "Interior studios spend their first meetings working out taste: flipping through references, guessing at budgets, chasing leads who went quiet after the proposal. The real design work starts a visit too late.",
     interventions: [
-      { title: "Browsable catalogue", body: "Finishes, furniture and materials organised so clients can explore on their own time." },
-      { title: "Mood board builder", body: "Clients save what they like into a board that the studio sees exactly as they arranged it." },
-      { title: "Visit, ready", body: "Sharing a board books the studio visit and sends an automatic WhatsApp confirmation." },
-      { title: "Follow-ups and reporting", body: "Reminders and follow-ups run on their own, and the client dashboard shows the full project report." },
+      { title: "Rooms, not thumbnails", body: "Every room from every project, filterable by space and type, with its materials listed." },
+      { title: "Taste boards", body: "Clients mark rooms “Love it” or “Maybe” and answer a six-question brief: property, size, budget, start date." },
+      { title: "Consultations that start prepared", body: "Booking a visit sends the board and brief to the studio as a prep sheet, before anyone meets." },
+      { title: "A console that follows up", body: "Leads going cold, late approvals and Friday updates surface on their own. No message goes to a client who hasn't given consent." },
     ],
     specs: [
-      { value: "6", label: "Steps, one flow" },
-      { value: "1", label: "Board shared, visit booked" },
-      { value: "0", label: "Manual follow-ups" },
+      { value: "6", label: "Questions in the brief" },
+      { value: "5", label: "Days until a proposal is “going cold”" },
+      { value: "0", label: "Messages without consent" },
+    ],
+  },
+  {
+    slug: "guest-reviews",
+    title: "Guest Review System",
+    kind: "System",
+    status: "Product demo · for restaurants",
+    sector: "Restaurants · Guest experience",
+    year: 2026,
+    disciplines: ["Automation"],
+    scope: ["Review page on the restaurant's site", "AI-drafted reviews", "Manager email", "Call-back tracker"],
+    summary: "A table code that turns happy guests into Google reviews, and unhappy ones into a call-back the next day.",
+    media: { kind: "film", slug: "guest-reviews" },
+    problem:
+      "Happy guests mean to leave a review and forget. Unhappy ones say nothing at the table and write it on Google days later. And a manager pinged in the middle of service can't do anything about it anyway.",
+    interventions: [
+      { title: "A code on every table", body: "It opens a short review page on the restaurant's own website. No app, no sign-up." },
+      { title: "Drafted for them", body: "Happy guests tap what they loved and get a review drafted in plain words, ready to post on Google in one tap." },
+      { title: "Nothing filtered", body: "Every guest sees the Google link, whatever they rate." },
+      { title: "A calm call-back", body: "A bad night becomes an email to the manager, with the guest's number and a good time to call, tracked until it's resolved." },
+    ],
+    specs: [
+      { value: "1", label: "Tap to post a drafted review" },
+      { value: "0", label: "Alerts during service" },
+      { value: "5", label: "Ratings, all shown the Google link" },
+    ],
+  },
+
+  {
+    slug: "petal-polish",
+    title: "Petal & Polish",
+    kind: "Site",
+    status: "Concept site · fictional studio",
+    sector: "Nail studio · Booking",
+    year: 2026,
+    disciplines: ["Platforms"],
+    scope: ["Web design", "Online booking", "Development"],
+    summary: "A demo nail studio built to show what a modern salon site with online booking can feel like.",
+    media: video("petal-polish"),
+    live: "https://silly-gelato-7e0be4.netlify.app/",
+    problem:
+      "Most salon sites are a phone number and a gallery. This demo shows the alternative: a calm site that answers questions and takes the booking itself.",
+    interventions: [
+      { title: "Calm by design", body: "Soft palette, slow motion and plenty of space, matching the experience the studio sells." },
+      { title: "Services and prices", body: "Extensions, nail art and everyday care with starting prices, laid out to scan in seconds." },
+      { title: "Book or WhatsApp", body: "Two ways to book from every screen, plus amenities and FAQs that answer what people usually call to ask." },
+    ],
+    specs: [
+      { value: "2", label: "Ways to book" },
+      { value: "FAQ", label: "Questions pre-answered" },
+      { value: "1", label: "Page, everything on it" },
+    ],
+  },  {
+    slug: "choukhatt",
+    title: "Choukhatt",
+    kind: "Site",
+    status: "Self-initiated concept · not a client",
+    sector: "Jewellery · Handcrafted",
+    year: 2026,
+    disciplines: ["Platforms", "Brand"],
+    scope: ["E-commerce", "Collection storytelling", "Development"],
+    summary: "A self-initiated concept: what a handcrafted oxidised jewellery label could look like with a store that tells the story behind every piece.",
+    media: video("choukhatt"),
+    cardImage: {
+      src: "/work/thumb/choukhatt-campaign.jpg",
+      alt: "Choukhatt campaign — gold filigree earrings, a face veiled in green silk",
+      focus: "50% 45%",
+    },
+    live: "https://choukhatt.netlify.app/",
+    problem:
+      "Labels like this sell at exhibitions and through Instagram DMs. Someone who discovers them at a stall has nowhere to go afterwards except a chat window. This concept explores the alternative.",
+    interventions: [
+      { title: "Shop by category", body: "Necklaces, jhumkas, bangles, rings, anklets and pendants, each one tap away." },
+      { title: "The Khass story", body: "The signature collection is told through the names and people behind each piece." },
+      { title: "Exhibition calendar", body: "Upcoming exhibitions announced on the site, so the stall and the store work together." },
+    ],
+    specs: [
+      { value: "6", label: "Shoppable categories" },
+      { value: "1", label: "Signature collection" },
+      { value: "DM", label: "Custom orders routed" },
     ],
   },
   {
@@ -209,36 +328,7 @@ export const projects: Project[] = [
       { value: "3", label: "Core collections" },
     ],
   },
-  {
-    slug: "choukhatt",
-    title: "Choukhatt",
-    kind: "Site",
-    status: "Concept site",
-    sector: "Jewellery · Handcrafted",
-    year: 2026,
-    disciplines: ["Platforms", "Brand"],
-    scope: ["E-commerce", "Collection storytelling", "Development"],
-    summary: "Handcrafted oxidised jewellery, given a store that carries the story behind every piece.",
-    media: video("choukhatt"),
-    cardImage: {
-      src: "/work/thumb/choukhatt-campaign.jpg",
-      alt: "Choukhatt campaign — gold filigree earrings, a face veiled in green silk",
-      focus: "50% 45%",
-    },
-    live: "https://choukhatt.netlify.app/",
-    problem:
-      "Choukhatt sells at exhibitions and through Instagram DMs. Customers who discover them at a stall had nowhere to go afterwards except a chat window.",
-    interventions: [
-      { title: "Shop by category", body: "Necklaces, jhumkas, bangles, rings, anklets and pendants, each one tap away." },
-      { title: "The Khass story", body: "The signature collection is told through the names and people behind each piece." },
-      { title: "Exhibition calendar", body: "Upcoming exhibitions announced on the site, so the stall and the store work together." },
-    ],
-    specs: [
-      { value: "6", label: "Shoppable categories" },
-      { value: "1", label: "Signature collection" },
-      { value: "DM", label: "Custom orders routed" },
-    ],
-  },
+
   {
     slug: "rezzzor",
     title: "Rezzzor",
@@ -264,31 +354,7 @@ export const projects: Project[] = [
       { value: "1", label: "Tap to book" },
     ],
   },
-  {
-    slug: "petal-polish",
-    title: "Petal & Polish",
-    kind: "Site",
-    status: "Demo · fictional studio",
-    sector: "Nail studio · Booking",
-    year: 2026,
-    disciplines: ["Platforms"],
-    scope: ["Web design", "Online booking", "Development"],
-    summary: "A demo nail studio built to show what a modern salon site with online booking can feel like.",
-    media: video("petal-polish"),
-    live: "https://silly-gelato-7e0be4.netlify.app/",
-    problem:
-      "Most salon sites are a phone number and a gallery. This demo shows the alternative: a calm site that answers questions and takes the booking itself.",
-    interventions: [
-      { title: "Calm by design", body: "Soft palette, slow motion and plenty of space, matching the experience the studio sells." },
-      { title: "Services and prices", body: "Extensions, nail art and everyday care with starting prices, laid out to scan in seconds." },
-      { title: "Book or WhatsApp", body: "Two ways to book from every screen, plus amenities and FAQs that answer what people usually call to ask." },
-    ],
-    specs: [
-      { value: "2", label: "Ways to book" },
-      { value: "FAQ", label: "Questions pre-answered" },
-      { value: "1", label: "Page, everything on it" },
-    ],
-  },
+
 ];
 
 /* ───────────────────────── Problems we fix ───────────────────────── */
