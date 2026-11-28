@@ -125,6 +125,10 @@ export const projects: Project[] = [
     scope: ["Web design", "Booking requests", "Local SEO setup", "Development"],
     summary: "A garden resort on the Bhopal bypass, given a website that answers what guests used to call to ask, and takes the booking request itself.",
     media: video("meena-paradise"),
+    cardImage: {
+      src: "/work/thumb/meena-paradise-card.jpg",
+      alt: "Meena Paradise website: the pool lit up after dark, under the word Swim",
+    },
     live: "https://themeenaparadise.in/",
     problem:
       "Every booking at Meena Paradise started with a phone call: what the rooms cost, whether couples are allowed, when the pool is open. Guests searching online found no site at all, so they called somewhere else.",
@@ -151,6 +155,11 @@ export const projects: Project[] = [
     scope: ["Portfolio site", "Taste boards", "Consultation booking", "Studio console", "WhatsApp follow-ups"],
     summary: "A studio website where clients save the rooms they love, then arrive at a consultation the studio has already prepared for.",
     media: video("design-to-order"),
+    cardImage: {
+      src: "/work/thumb/design-to-order-card.jpg",
+      alt: "Tula studio website: a dark oak library with a paper pendant lamp",
+      focus: "0% 50%",
+    },
     problem:
       "Interior studios spend their first meetings working out taste: flipping through references, guessing at budgets, chasing leads who went quiet after the proposal. The real design work starts a visit too late.",
     interventions: [
