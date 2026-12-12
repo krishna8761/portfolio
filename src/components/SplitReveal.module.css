@@ -1,0 +1,99 @@
+.root {
+  position: relative;
+  height: 250svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1400px;
+}
+
+.base {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--f-serif);
+  line-height: 1.05;
+}
+
+.card {
+  width: clamp(120px, 15vw, 200px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.left {
+  left: 0;
+  width: calc(50% + 1px); /* overlaps the seam by a pixel so no hairline shows where the halves meet */
+  transform-origin: left center;
+}
+
+.right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* Each half shows its own half of one full-width photo, so they meet seamlessly. */
+.photo {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  max-width: none; /* the global img reset would squash it back to the half's width */
+  height: 100%;
+  object-fit: cover;
+}
+
+.left .photo {
+  left: 0;
+}
+
+.right .photo {
+  right: 0;
+}
+
+.caption {
+  position: absolute;
+  top: calc(var(--header-h) + 16px);
+  left: var(--margin);
+  font-family: var(--f-serif);
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.captionMuted {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    height: auto;
+  }
+  .stage {
+    position: relative;
+  }
+  .base {
+    display: none;
+  }
+}

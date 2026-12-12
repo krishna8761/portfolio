@@ -6,19 +6,13 @@ import WorkCard from "@/components/WorkCard";
 import { projects, leaks, stages, engagements } from "@/content/site";
 import s from "./home.module.css";
 import Motion from "@/components/Motion";
-import PhotoStrip, { type StripItem } from "@/components/PhotoStrip";
+import PhotoStrip from "@/components/PhotoStrip";
+import { strip } from "@/content/strip";
+import HillTransition from "@/components/HillTransition";
+import SplitReveal from "@/components/SplitReveal";
+import ProcessRail from "@/components/annnimate/process-rail/process-rail";
+import ElasticDivider from "@/components/annnimate/elastic-divider/elastic-divider";
 
-// Mood images only. They are labelled as mood, never as projects.
-const strip: StripItem[] = [
-  { src: "/mood/mood-attention.jpg", alt: "Woman in hair rollers reading a newspaper as a match is lit", caption: "Attention", meta: "Mood", ratio: 3 / 4 },
-  { src: "/mood/mood-craft.jpg", alt: "A single white tulip against black, with quotation typography", caption: "Craft", meta: "Mood", ratio: 4 / 5 },
-  { src: "/mood/mood-strategy.jpg", alt: "Chess king in hard black-and-white light", caption: "Strategy", meta: "Mood", ratio: 9 / 13 },
-  { src: "/mood/mood-trust.jpg", alt: "Halftone hand shaking a wireframe hand", caption: "Trust", meta: "Mood", ratio: 4 / 5 },
-  { src: "/mood/mood-vision.jpg", alt: "Woman in a steel chair reading a newspaper headlined Think Bigger", caption: "Vision", meta: "Mood", ratio: 1 },
-  { src: "/mood/mood-focus.jpg", alt: "Grainy portrait of a man in sunglasses, half in shadow", caption: "Focus", meta: "Mood", ratio: 9 / 14 },
-  { src: "/mood/mood-detail.jpg", alt: "White flower with folded silk-like petals on black", caption: "Detail", meta: "Mood", ratio: 4 / 5 },
-  { src: "/mood/mood-ambition.jpg", alt: "Woman in money hair rollers holding champagne", caption: "Ambition", meta: "Mood", ratio: 3 / 4 },
-];
 
 export const metadata: Metadata = pageMeta({
   description:
@@ -37,20 +31,20 @@ export default function Home() {
       <section className={s.hero}>
         <div className={`${s.heroText} wrap grid`}>
           <span className={s.dot} aria-hidden />
-          <h1 className={s.heroLeft} data-fade>
+          <h1 className={s.heroLeft} data-lines>
             Every lead your{" "}
             <br />
             business earns
           </h1>
-          <p className={s.heroMid} data-fade data-delay="0.1">
+          <p className={s.heroMid} data-lines data-delay="0.35">
             Monark builds custom systems that catch every enquiry, follow up on their own and take the manual work off
             your team, so the leads, hours and money you already earn stop leaking. AI where it helps, never for show.
           </p>
-          <p className={s.heroRight} data-fade data-delay="0.2">
+          <p className={s.heroRight} data-lines data-delay="0.7">
             Captured.
           </p>
         </div>
-        <div className={s.heroCta} data-fade data-delay="0.3">
+        <div className={s.heroCta} data-fade data-delay="0.75">
           <Link href="/contact" className={s.script}>
             <span className={s.ctaDot} aria-hidden />
             book a call
@@ -83,6 +77,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HillTransition mode="rise" />
 
       {/* ── Where the hours go ── */}
       <section className={`${s.leaks} section dark`}>
@@ -121,6 +117,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HillTransition mode="handback" />
+
       {/* ── Process in brief ── */}
       <section className={`${s.process} section wrap`}>
         <div className={`${s.processHead} grid`}>
@@ -131,23 +129,32 @@ export default function Home() {
           </p>
         </div>
 
-        <ol>
-          {stages.slice(0, 4).map((st) => (
-            <li key={st.n} className={s.stage}>
-              <div className="rule" data-rule />
-              <Link href="/process" className={s.stageRow}>
-                <span className="t-meta muted">{st.n}</span>
-                <span className={`${s.stageTitle} t-display`}>{st.title}</span>
-                <span className={`${s.stageDur} t-meta`}>{st.duration}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
       </section>
+
+      <ProcessRail
+        steps={stages.slice(0, 4).map((st, i) => ({
+          num: st.n,
+          title: st.title,
+          text: `${st.duration}. ${st.happens.split(/ — |\. /)[0]}.`,
+          image: `/studio/lab-0${i + 1}.jpg`,
+          alt: "",
+        }))}
+        scrub={0.6}
+        beadSize={10}
+        sticky
+        stagger={0.08}
+      />
+
+      <SplitReveal
+        card={{ src: "/mood/mood-craft.jpg", alt: "A single white tulip against black" }}
+        title={["Built by hand,", "not by template"]}
+        image={{ src: "/studio/hands.jpg", alt: "Two hands reaching toward each other on black" }}
+        caption={["One call", "to find the leaks"]}
+      />
 
       {/* ── Entry point ── */}
       <section className={`${s.entry} wrap`}>
-        <div className="rule" data-rule />
+        <ElasticDivider color="var(--ink)" />
         <div className={`${s.entryGrid} grid`}>
           <Label n="04" className={s.entryLabel}>Where to start</Label>
           <h2 className={`${s.entryTitle} t-h2`} data-lines>

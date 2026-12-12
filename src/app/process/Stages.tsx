@@ -15,23 +15,34 @@ export default function Stages() {
       mm.add(`${DESKTOP} and ${MOTION_OK}`, () => {
         const digits = gsap.utils.toArray<HTMLElement>(`.${s.digit}`, root.current);
         const rows = gsap.utils.toArray<HTMLElement>(`.${s.stage}`, root.current);
-        gsap.set(digits, { yPercent: 100 });
-        gsap.set(digits[0], { yPercent: 0 });
-
-        rows.forEach((row, i) => {
-          if (i === 0) return;
-          ScrollTrigger.create({
-            trigger: row,
-            start: "top 55%",
-            onEnter: () => {
-              gsap.to(digits[i - 1], { yPercent: -100, duration: 0.8, ease: "expo.inOut" });
-              gsap.fromTo(digits[i], { yPercent: 100 }, { yPercent: 0, duration: 0.8, ease: "expo.inOut" });
-            },
-            onLeaveBack: () => {
-              gsap.to(digits[i], { yPercent: 100, duration: 0.8, ease: "expo.inOut" });
-              gsap.fromTo(digits[i - 1], { yPercent: -100 }, { yPercent: 0, duration: 0.8, ease: "expo.inOut" });
-            },
+        // One source of truth: the current stage. Every digit is sent to its place from it
+        // (above = -100, current = 0, below = 100), so fast scrolls can never leave two showing.
+        let current = -1;
+        const show = (i: number, instant = false) => {
+          if (i === current) return;
+          current = i;
+          digits.forEach((d, k) => {
+            const y = k < i ? -100 : k === i ? 0 : 100;
+            if (instant) gsap.set(d, { yPercent: y });
+            else gsap.to(d, { yPercent: y, duration: 0.8, ease: "expo.inOut", overwrite: true });
           });
+        };
+        const activeIndex = () => {
+          const line = window.innerHeight * 0.55;
+          let i = 0;
+          rows.forEach((row, k) => {
+            if (row.getBoundingClientRect().top <= line) i = k;
+          });
+          return i;
+        };
+
+        show(activeIndex(), true);
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: () => show(activeIndex()),
+          onRefresh: () => show(activeIndex(), true),
         });
       });
     },

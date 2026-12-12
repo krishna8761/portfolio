@@ -10,6 +10,7 @@ import { studio } from "@/content/site";
 import { lowPowerScript } from "@/lib/perf";
 import { introScript } from "@/lib/intro";
 import Loader from "@/components/Loader";
+import PageTransition from "@/components/PageTransition";
 import "./globals.css";
 
 const host = Host_Grotesk({ variable: "--font-host", subsets: ["latin"], weight: "variable" });
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <Loader />
+        <PageTransition />
         <JsonLd data={organization} />
         <SmoothScroll />
         <Header />
