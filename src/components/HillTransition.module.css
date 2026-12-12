@@ -1,0 +1,36 @@
+/* The transition sits over the last screen of the section before it (rise)
+   or the first screen of the section after it (handback), so the page keeps
+   moving underneath while the hill is pinned to the screen. */
+.root {
+  position: relative;
+  z-index: 3;
+  height: 200svh;
+  pointer-events: none;
+}
+
+.rise {
+  margin-top: -100svh;
+}
+
+.handback {
+  margin-bottom: -100svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  display: block;
+  will-change: filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    display: none;
+  }
+}

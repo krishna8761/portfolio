@@ -9,14 +9,31 @@
  * otherwise play behind it wait until then.
  */
 
-export const INTRO_MS = 2200;
+export const INTRO_MS = 3500;
 
-export const introScript = `try{var d=document.documentElement,r=document.referrer;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(r&&new URL(r).host===location.host))d.classList.add('no-intro');else d.classList.add('intro')}catch(e){document.documentElement.classList.add('no-intro')}`;
+export const introScript = `try{var d=document.documentElement,r=document.referrer;if(matchMedia('(prefers-reduced-motion: reduce)').matches||(r&&new URL(r).host===location.host))d.classList.add('no-intro');else{d.classList.add('intro');window.__monarkIntro=1}}catch(e){document.documentElement.classList.add('no-intro')}`;
 
-/** Seconds left until the intro uncovers the page. Only the first call can be non-zero. */
+// React can rewrite <html>'s classes while hydrating, so the flag lives on window.
+type IntroWindow = Window & { __monarkIntro?: number; __monarkNavAt?: number };
+
+/**
+ * Seconds left until the intro uncovers the page (0 once it has lifted, or when it was skipped).
+ * Time-based, so it is safe to call more than once (React runs effects twice in dev).
+ */
 export function takeIntroDelay() {
-  const d = document.documentElement;
-  if (!d.classList.contains("intro")) return 0;
-  d.classList.remove("intro");
+  const w = window as IntroWindow;
+  // Arriving through the page wipe: hold reveals until the panel has started to lift.
+  if (w.__monarkNavAt && performance.now() - w.__monarkNavAt < 3000) return NAV_REVEAL_S;
+  if (!w.__monarkIntro) return 0;
   return Math.max(0, (INTRO_MS - performance.now()) / 1000);
 }
+
+const NAV_REVEAL_S = 0.35;
+
+/** Called by PageTransition just before it pushes the next route. */
+export function markNavigation() {
+  (window as IntroWindow).__monarkNavAt = performance.now();
+}
+
+/** Alias kept for components that read the delay before Motion does. */
+export const peekIntroDelay = takeIntroDelay;

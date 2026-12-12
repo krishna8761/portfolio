@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Faq from "./Faq";
 import Link from "next/link";
 import Label from "@/components/Label";
 import { engagements, terms } from "@/content/site";
@@ -65,15 +66,7 @@ export default function Engagements() {
       <section className={`${s.terms} section wrap grid`}>
         <Label n="—" className={s.termsLabel}>Terms, plainly</Label>
         <div className={s.faq}>
-          {terms.map((t) => (
-            <details key={t.q} className={s.item} data-fade>
-              <summary className={`${s.q} t-h3`}>
-                {t.q}
-                <span className={s.plus} aria-hidden />
-              </summary>
-              <p className={`${s.a} muted measure`}>{t.a}</p>
-            </details>
-          ))}
+          <Faq items={terms} />
         </div>
       </section>
       <JsonLd

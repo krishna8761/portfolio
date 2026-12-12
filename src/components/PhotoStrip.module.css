@@ -1,6 +1,8 @@
 .strip {
   overflow: hidden;
   width: 100%;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
 }
 
 .track {
@@ -9,11 +11,13 @@
   gap: clamp(14px, 1.1vw, 20px);
   width: max-content;
   will-change: transform; /* own compositor layer: the drift never repaints the page */
+  transform-style: preserve-3d;
   padding-inline: clamp(7px, 0.55vw, 10px);
 }
 
 .item {
   flex: 0 0 auto;
+  transform-style: preserve-3d;
   width: clamp(168px, 14.6vw, 290px);
   display: block;
 }

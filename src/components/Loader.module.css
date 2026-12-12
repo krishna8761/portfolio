@@ -1,17 +1,32 @@
 /*
- * Timeline (keep INTRO_MS in lib/intro.ts in step with the exit delay):
- *   0.10s → 1.74s  the dot runs the track; a new word lands at each tick (every 0.41s)
- *   1.74s          last tick and "Paid." turn signal
- *   2.20s → 3.10s  the panel lifts away
+ * Timeline (keep INTRO_MS in lib/intro.ts at the handoff time):
+ *   0.10s → 0.80s  a hairline grows out from the centre
+ *   0.80s → 1.70s  the line swells into the MONARK wordmark (liquid edges)
+ *   2.40s → 2.70s  the wordmark lifts to make room
+ *   2.75s → 3.35s  the hero's photos open under it, centre first, then outwards
+ *   3.50s          handoff (PhotoStrip): the backdrop fades and each photo flies into the strip
+ *   7.00s          fallback only: if JS never ran, the panel lifts away on its own
  */
 
 .loader {
+  --cw: clamp(64px, 6.4vw, 132px); /* cover width */
+  --ch: calc(var(--cw) * 1.25);
+  --step: clamp(96px, 10.6vw, 220px); /* centre to centre: the strip runs past both edges */
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: var(--bg);
-  color: var(--fg);
-  animation: lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+  overflow: hidden;
+  color: var(--paper);
+  perspective: 1200px;
+  pointer-events: none;
+  animation: lift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 7s forwards;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  pointer-events: auto;
 }
 
 :global(.no-intro) .loader {
@@ -24,129 +39,109 @@
   }
 }
 
-.inner {
-  height: 100%;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: calc(var(--margin) + 4px) var(--margin) calc(var(--margin) + 8px);
-  animation: drift 0.9s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+.defs {
+  position: absolute;
 }
 
-.top,
-.ends {
-  display: flex;
-  justify-content: space-between;
+/* ── Wordmark ── */
+.mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation: mark-up 0.3s cubic-bezier(0.65, 0, 0.35, 1) 2.4s forwards;
 }
 
-.stage {
-  display: inline-flex;
-  line-height: 1.3;
-}
-
-/* ── Rolling stacks: one line visible, stepped to each stage.
-   Lines are 1.3em tall so a descender never shows above the next word. ── */
-.mask {
-  display: inline-block;
-  height: 1.3em;
-  line-height: 1.3;
-  overflow: hidden;
-  vertical-align: top;
-}
-
-.stack {
-  display: flex;
-  flex-direction: column;
-  animation: roll 2s 0.1s both;
-}
-
-.stack > span {
-  display: block;
-  height: 1.3em;
-  white-space: nowrap;
+.swell {
+  filter: url(#loader-goo);
+  transform: scale(0, 0.035);
+  animation:
+    line 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards,
+    swell 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.8s forwards;
 }
 
 .word {
-  align-self: center;
+  display: block;
+  padding: 0.2em 0.3em;
   font-family: var(--f-sans);
-  font-size: clamp(3rem, 0.4rem + 11vw, 10.5rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 62px);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-.word .stack > span:last-child {
-  animation: signal 0.3s 1.74s both;
-}
-
-/* ── Track: the lead travels from enquiry to revenue ── */
-.track {
-  position: relative;
-  height: 1px;
-  background: var(--line);
-  margin-bottom: 14px;
-}
-
-.fill {
+.crisp {
   position: absolute;
   inset: 0;
-  background: var(--fg);
-  transform-origin: left;
-  animation: grow 1.64s linear 0.1s both;
+  opacity: 0;
+  animation: crisp 0.25s ease-out 1.55s forwards;
 }
 
-.tick {
+/* The liquid copy hands over to the crisp one as the swell settles. */
+.mark .swell {
+  animation:
+    line 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards,
+    swell 0.9s cubic-bezier(0.7, 0, 0.2, 1) 0.8s forwards,
+    hide 0.25s ease-out 1.55s forwards;
+}
+
+@keyframes crisp {
+  to { opacity: 1; }
+}
+
+@keyframes hide {
+  to { opacity: 0; }
+}
+
+@keyframes line {
+  to { transform: scale(1, 0.035); }
+}
+
+@keyframes swell {
+  0% { transform: scale(1, 0.035); }
+  45% { transform: scale(1, 0.32); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes mark-up {
+  to { top: calc(50% - var(--ch) / 2 - 0.9em - 14px); }
+}
+
+
+/* ── Strip of covers ── */
+.strip {
   position: absolute;
-  top: -4px;
-  width: 1px;
-  height: 9px;
-  background: var(--line);
-  animation: lit 0.2s both;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
 }
 
-.run {
+.cover {
   position: absolute;
-  inset: 0;
-  animation: run 1.64s linear 0.1s both;
+  left: calc(var(--cw) / -2);
+  top: calc(var(--ch) / -2);
+  width: var(--cw);
+  height: var(--ch);
+  overflow: hidden;
+  background: #1f1e1c;
+  /* Fan out from the centre; the strip curves slightly in depth so it reads as bending. */
+  transform:
+    translateX(calc(var(--d) * var(--step)))
+    translateZ(calc(var(--ad) * var(--ad) * -3px))
+    rotateY(calc(var(--d) * -3deg));
+  clip-path: inset(0 50% 0 50%);
+  animation: open 0.5s cubic-bezier(0.65, 0, 0.35, 1) calc(2.75s + var(--ad) * 0.07s) forwards;
 }
 
-.dot {
-  position: absolute;
-  right: -4px;
-  top: -4px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--fg);
-  animation: signal-bg 0.3s 1.74s both;
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-@keyframes roll {
-  0%, 14% { transform: translateY(0); }
-  22%, 34% { transform: translateY(-1.3em); }
-  42%, 54% { transform: translateY(-2.6em); }
-  62%, 74% { transform: translateY(-3.9em); }
-  82%, 100% { transform: translateY(-5.2em); }
-}
-
-@keyframes grow {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes run {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
-}
-
-@keyframes lit {
-  to { background: var(--fg); }
-}
-
-@keyframes signal {
-  to { color: var(--signal); }
-}
-
-@keyframes signal-bg {
-  to { background: var(--signal); }
+@keyframes open {
+  to { clip-path: inset(0 0 0 0); }
 }
 
 @keyframes lift {
@@ -154,12 +149,5 @@
     clip-path: inset(0 0 100% 0);
     visibility: hidden;
     pointer-events: none;
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateY(-6vh);
-    opacity: 0;
   }
 }
