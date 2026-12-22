@@ -10,7 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = pageMeta({
   title: "Capabilities",
   description:
-    "Lead capture and follow-up, custom systems and automation, and websites that sell, plus twelve everyday tasks your business can stop doing by hand.",
+    "Custom systems and automation, lead capture and follow-up, and websites that sell, plus twelve everyday tasks your business can stop doing by hand.",
   path: "/capabilities",
 });
 

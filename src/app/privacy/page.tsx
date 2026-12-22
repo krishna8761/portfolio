@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          {studio.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a studio based in {studio.city}, led by Krishna Soni. We
+          {studio.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a studio based in {studio.legalBase}, led by Krishna Soni. We
           build custom systems, automation and websites for businesses. We decide how and why the personal data
           described here is used.
         </p>

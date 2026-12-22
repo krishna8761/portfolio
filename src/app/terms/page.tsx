@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
           conflict, your signed agreement wins.
         </p>
         <p>
-          &ldquo;We&rdquo;, &ldquo;us&rdquo; and &ldquo;the studio&rdquo; mean {studio.name}, based in {studio.city}. Read
+          &ldquo;We&rdquo;, &ldquo;us&rdquo; and &ldquo;the studio&rdquo; mean {studio.name}, based in {studio.legalBase}. Read
           our <Link href="/privacy">Privacy Policy</Link> to see how we handle your data.
         </p>
       </>

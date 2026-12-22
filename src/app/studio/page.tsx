@@ -11,7 +11,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = pageMeta({
   title: "Studio",
   description:
-    "Monark is a small studio in Bhopal, India, building custom systems, automation and websites that stop businesses leaking leads, time and money.",
+    "Monark Studio designs and builds custom systems that ease your workflow, save time and increase profit, for businesses worldwide.",
   path: "/studio",
 });
 
@@ -28,13 +28,13 @@ export default function Studio() {
       <section className={`${s.top} wrap`}>
         <Breadcrumbs trail={[{ name: "Studio", path: "/studio" }]} />
         <h1 className={`${s.title} t-display`} data-lines>
-          A small studio, on purpose.
+          Less manual work. More profit.
         </h1>
         <div className={`${s.intro} grid`}>
           <p className={`${s.lead} t-lead`} data-fade>
-            Monark is a studio of designers and engineers based in {studio.city.split(",")[0]}. We stay small so the
-            people you meet on the first call are the people who build your system. We work remotely with founders and
-            operators wherever they are.
+            Monark builds custom systems that make your business easier to run, save your team time and increase
+            profit. The people you meet on the first call are the people who build your system. We work with founders
+            and operators worldwide.
           </p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function Studio() {
           <Label n="03">Working hours</Label>
           <div className={`${s.clocks} grid`}>
             <div className={s.clock}>
-              <span className="t-meta muted">Studio — Bhopal (IST)</span>
+              <span className="t-meta muted">Studio time (IST)</span>
               <span className="t-mega">
                 <Clock timeZone={studio.timezone} />
               </span>

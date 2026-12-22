@@ -94,7 +94,7 @@ const shell = (body: string) => `<!doctype html><html><body style="margin:0;back
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td style="font-size:18px;font-weight:600;letter-spacing:-0.03em;padding-bottom:32px;border-bottom:1px solid rgba(20,20,19,.16)">Monark Studio</td></tr>
 <tr><td style="padding-top:32px;font-size:16px;line-height:1.55">${body}</td></tr>
-<tr><td style="padding-top:40px;font-family:Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5e5b55">Monark Studio · Bhopal, India · ${studio.email}</td></tr>
+<tr><td style="padding-top:40px;font-family:Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5e5b55">Monark Studio · ${studio.email}</td></tr>
 </table></td></tr></table></body></html>`;
 
 const row = (k: string, v: string) =>

@@ -142,7 +142,7 @@ export default function Brief() {
             <dd>{longWhen(data.slot, tz)}</dd>
           </div>
           <div>
-            <dt className="muted">Bhopal (IST)</dt>
+            <dt className="muted">Studio time (IST)</dt>
             <dd>{longWhen(data.slot, studio.timezone)}</dd>
           </div>
           <div>
