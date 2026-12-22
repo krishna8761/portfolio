@@ -19,9 +19,9 @@ const serif = Newsreader({ variable: "--font-serif", subsets: ["latin"], style: 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Monark Studio — Custom systems for leads, follow-up & automation", template: "%s — Monark Studio" },
+  title: { default: "Monark Studio — Custom systems & automation for business", template: "%s — Monark Studio" },
   description:
-    "Monark Studio finds where your business leaks leads, time and money, and builds the custom systems, automation and websites that close it.",
+    "Monark Studio builds custom systems, automation and websites that make your business easier to run, save your team time and increase profit.",
   applicationName: "Monark Studio",
   authors: [{ name: "Krishna Soni", url: abs("/studio") }],
   creator: "Monark Studio",
@@ -40,13 +40,12 @@ const organization = {
   name: studio.name,
   url: abs("/"),
   email: studio.email,
-  description: "Custom systems, automation and lead capture for businesses that are losing leads, time and money.",
-  foundingDate: String(studio.founded),
+  description: "Custom systems, automation and websites that ease a business's workflow, save time and increase profit.",
   founder: { "@type": "Person", name: "Krishna Soni" },
-  address: { "@type": "PostalAddress", addressLocality: "Bhopal", addressRegion: "Madhya Pradesh", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", addressCountry: "IN" },
   areaServed: "Worldwide",
   currenciesAccepted: "USD",
-  knowsAbout: ["Lead capture", "Workflow automation", "Custom software", "CRM integration", "AI automation", "Web development", "E-commerce"],
+  knowsAbout: ["Custom software", "Workflow automation", "Lead capture", "CRM integration", "AI automation", "Web development", "E-commerce"],
   sameAs: studio.social.map((s) => s.href),
 };
 

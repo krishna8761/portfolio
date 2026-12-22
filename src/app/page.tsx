@@ -16,7 +16,7 @@ import ElasticDivider from "@/components/annnimate/elastic-divider/elastic-divid
 
 export const metadata: Metadata = pageMeta({
   description:
-    "Monark Studio builds custom systems that capture every lead, follow up automatically and cut manual work, so your business stops leaking money.",
+    "Monark Studio builds custom systems that ease your workflow, save your team hours and increase profit, from lead capture to operations and reporting.",
   path: "/",
 });
 
@@ -32,16 +32,16 @@ export default function Home() {
         <div className={`${s.heroText} wrap grid`}>
           <span className={s.dot} aria-hidden />
           <h1 className={s.heroLeft} data-lines>
-            Every lead your{" "}
+            Your business,{" "}
             <br />
-            business earns
+            running itself
           </h1>
           <p className={s.heroMid} data-lines data-delay="0.35">
-            Monark builds custom systems that catch every enquiry, follow up on their own and take the manual work off
-            your team, so the leads, hours and money you already earn stop leaking. AI where it helps, never for show.
+            Monark builds custom systems around the way your business works. They ease the workflow, take the manual
+            work off your team, save time and increase profit. AI where it helps, never for show.
           </p>
           <p className={s.heroRight} data-lines data-delay="0.7">
-            Captured.
+            Built.
           </p>
         </div>
         <div className={s.heroCta} data-fade data-delay="0.75">

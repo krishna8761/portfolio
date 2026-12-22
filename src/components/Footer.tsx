@@ -55,7 +55,7 @@ export default function Footer() {
 
         <div className={s.col}>
           <span className="muted">Studio</span>
-          <span>{studio.city}</span>
+          <span>{studio.reach}</span>
           <span>
             <Clock timeZone={studio.timezone} /> IST
           </span>

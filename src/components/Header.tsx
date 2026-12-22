@@ -106,7 +106,7 @@ export default function Header() {
 
           <span className={s.clock}>
             <span className={s.live} aria-hidden />
-            Bhopal <Clock timeZone={studio.timezone} />
+            IST <Clock timeZone={studio.timezone} />
           </span>
 
           <Link href="/contact" className={`${s.cta} link link--static`}>
@@ -133,7 +133,7 @@ export default function Header() {
         <div className={`${s.menuFoot} t-meta muted`}>
           <a href={`mailto:${studio.email}`} tabIndex={open ? 0 : -1}>{studio.email}</a>
           <span>
-            {studio.city} · <Clock timeZone={studio.timezone} />
+            {studio.reach} · <Clock timeZone={studio.timezone} />
           </span>
           <span>{studio.availability}</span>
         </div>

@@ -9,7 +9,9 @@ export const studio = {
   // Every booking is copied to these inboxes.
   notify: ["ks3920933@gmail.com"],
   phone: "+91 88172 55593",
-  city: "Bhopal, India",
+  /** Registered base. Legal pages only; the rest of the site says worldwide. */
+  legalBase: "Bhopal, India",
+  reach: "Working worldwide",
   timezone: "Asia/Kolkata",
   founded: 2026,
   availability: "Taking two projects for December",
@@ -122,12 +124,12 @@ export const projects: Project[] = [
     sector: "Hospitality · Resort",
     year: 2026,
     disciplines: ["Platforms"],
-    scope: ["Web design", "Booking requests", "Local SEO setup", "Development"],
-    summary: "A garden resort on the Bhopal bypass, given a website that answers what guests used to call to ask, and takes the booking request itself.",
+    scope: ["Web design", "Booking requests", "SEO setup", "Development"],
+    summary: "A garden resort, given a website that answers what guests used to call to ask, and takes the booking request itself.",
     media: video("meena-paradise"),
     cardImage: {
       src: "/work/thumb/meena-paradise-intro.jpg",
-      alt: "Meena Paradise website: a room photo above the heading Your garden escape in Bhopal",
+      alt: "Meena Paradise website: a room photo above the main headline",
     },
     live: "https://themeenaparadise.in/",
     problem:
@@ -262,7 +264,7 @@ export const projects: Project[] = [
     year: 2026,
     disciplines: ["Platforms", "Brand"],
     scope: ["Art direction", "Web design", "Development"],
-    summary: "A heritage handloom house from Bhopal, given a storefront that sells the craft before the cloth.",
+    summary: "A heritage handloom house, given a storefront that sells the craft before the cloth.",
     media: video("sanghmitra"),
     live: "https://sanghmitra.netlify.app/",
     problem:
@@ -287,7 +289,7 @@ export const projects: Project[] = [
     year: 2026,
     disciplines: ["Platforms", "Brand"],
     scope: ["Web design", "Development", "Portfolio system"],
-    summary: "An interior studio in Bhopal and Ahmedabad that needed to look as considered as the rooms it builds.",
+    summary: "An interior studio working across two cities that needed to look as considered as the rooms it builds.",
     media: video("design-kaksh"),
     live: "https://designkaksh.netlify.app/",
     problem:
@@ -338,7 +340,7 @@ export const projects: Project[] = [
     year: 2026,
     disciplines: ["Platforms"],
     scope: ["Web design", "Booking flow", "Development"],
-    summary: "A Bhopal salon with sixteen years of reputation and two studios, finally online in a way that books appointments.",
+    summary: "A salon with sixteen years of reputation and two studios, finally online in a way that books appointments.",
     media: video("rezzzor"),
     live: "https://remarkable-bublanina-4835a6.netlify.app/",
     problem:
@@ -484,7 +486,7 @@ export const engagements = [
 export const terms = [
   { q: "How do payments work?", a: "Diagnostic is paid upfront. Builds are 50% to start and 50% at launch. Partnerships are billed monthly in advance. We invoice in USD." },
   { q: "Who owns the work?", a: "You do. Code, accounts, designs and data are handed over in your name at launch, once the final payment is made." },
-  { q: "Do you work outside India?", a: "Most of our work is remote. We overlap at least four hours with UK, EU and Gulf time zones, and schedule calls for the US." },
+  { q: "Do you work with clients worldwide?", a: "Yes. We work remotely from India and overlap at least four hours with UK, EU and Gulf time zones, and schedule calls for the US." },
   { q: "What if we already have a team?", a: "Good. We plug into your tools and hand over to your people, and we can train the team that takes it forward." },
   { q: "What if the Diagnostic finds nothing worth building?", a: "Then we tell you, and you keep the report. Knowing what not to build is still worth $750." },
 ];
@@ -501,7 +503,7 @@ export const principles = [
 export const founder = {
   name: "Krishna Soni",
   role: "Founder & Studio Lead",
-  bio: "Krishna started Monark after watching small businesses lose customers to slow replies and forgotten follow-ups, while paying for software that looked good and changed nothing. Every engagement is led by Krishna personally — from the first diagnostic call to the last handover.",
+  bio: "Krishna started Monark after watching good businesses lose time, customers and profit to manual work and disconnected tools, while paying for software that looked good and changed nothing. Every engagement is led by Krishna personally — from the first diagnostic call to the last handover.",
   image: { src: "/studio/founder.jpg", w: 1254, h: 1254, alt: "Portrait of Krishna Soni" },
 };
 
