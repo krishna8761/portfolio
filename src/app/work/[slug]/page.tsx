@@ -82,7 +82,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       </header>
 
       {/* Cover: desktop recording on wide screens, phone recording on phones */}
-      <div className={`${s.cover} ${p.media.kind === "film" ? s.filmCover : ""} media`} data-img data-parallax={p.media.kind === "video" || undefined}>
+      <div className={`${s.cover} ${p.media.kind === "film" ? s.filmCover : ""} media`} data-img data-depth={p.media.kind === "video" ? 8 : 0}>
         {p.media.kind === "video" ? (
           <>
             <div className={s.onDesktop}>
@@ -141,10 +141,10 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         <section className={`${s.devices} wrap`}>
           <Label n="03">Desktop & mobile</Label>
           <div className={s.deviceRow}>
-            <div className={`${s.desk} media`} data-img>
+            <div className={`${s.desk} media`} data-img data-depth="0" data-drift="20">
               <SiteVideo slug={p.media.slug} variant="desktop" label={`${p.title} on desktop`} />
             </div>
-            <div className={`${s.phone} media`} data-img>
+            <div className={`${s.phone} media`} data-img data-depth="0" data-drift="56">
               <SiteVideo slug={p.media.slug} variant="mobile" label={`${p.title} on a phone`} />
             </div>
           </div>
@@ -173,7 +173,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         <span className="t-meta muted">Next — {next.kind}</span>
         <div className={s.nextRow}>
           <span className="t-display">{next.title}</span>
-          <div className={`${s.nextThumb} media`}>
+          <div className={`${s.nextThumb} media`} data-parallax>
             <ProjectMedia project={next} variant="mobile" still sizes="240px" />
           </div>
         </div>

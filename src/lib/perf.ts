@@ -4,7 +4,7 @@
  * The same rule runs in two places:
  *  - `lowPowerScript` (inline in <head>) adds `html.lp` before first paint, for CSS.
  *  - `isLowPower()` for JS decisions after hydration.
- * When it applies: smooth scrolling, parallax and clip-path reveals are switched off,
+ * When it applies: parallax and clip-path reveals are switched off,
  * videos stay on their poster, and looping CSS animations stop.
  */
 

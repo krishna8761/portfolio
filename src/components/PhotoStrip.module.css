@@ -28,12 +28,13 @@
 }
 
 .frame img {
-  transition: transform 1.2s var(--ease-out);
+  /* `scale`, not `transform`: the drift owns transform */
+  transition: scale 1.2s var(--ease-out);
 }
 
 @media (hover: hover) {
   a.item:hover .frame img {
-    transform: scale(1.04);
+    scale: 1.04;
   }
 }
 

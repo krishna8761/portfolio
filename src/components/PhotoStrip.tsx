@@ -61,9 +61,13 @@ export default function PhotoStrip({ items }: { items: StripItem[] }) {
         const setters = cards.map((it) => ({
           z: gsap.quickSetter(it, "z", "px"),
           ry: gsap.quickSetter(it, "rotationY", "deg"),
+          img: it.querySelector("img")!,
         }));
         const DEPTH = 300; // how far the edges sink back, px
         const TURN = 22; // how far the edges turn, deg
+        const SHIFT = 6; // how far a photo slides inside its frame, % each way
+        // The intro lands plain photos on these frames, so the slide only eases in after that.
+        const depth = { k: handoff ? 0 : 1 };
         const path = () => {
           const vw = window.innerWidth;
           const x = (Number(gsap.getProperty(el, "xPercent")) / 100) * trackW;
@@ -71,6 +75,8 @@ export default function PhotoStrip({ items }: { items: StripItem[] }) {
             const u = gsap.utils.clamp(-1.4, 1.4, (centers[i] + x - vw / 2) / (vw / 2));
             setters[i].z(-DEPTH * u * u);
             setters[i].ry(TURN * u);
+            const slide = -SHIFT * gsap.utils.clamp(-1, 1, u) * depth.k;
+            setters[i].img.style.transform = `translate3d(${slide}%,0,0) scale(${1 + (SHIFT * 2 * depth.k) / 100})`;
           }
         };
         const curved = !isLowPower();
@@ -121,6 +127,7 @@ export default function PhotoStrip({ items }: { items: StripItem[] }) {
                 gsap.to(caps, { autoAlpha: 1, duration: 0.6, stagger: 0.04, ease: "power2.out" });
                 ready = true;
                 tween.play();
+                gsap.to(depth, { k: 1, duration: 1.8, ease: "power2.inOut" });
               },
             });
             tl.to(veil, { autoAlpha: 0, duration: 0.9, ease: "power2.inOut" }, 0)

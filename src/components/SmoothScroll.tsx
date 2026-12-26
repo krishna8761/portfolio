@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { isLowPower } from "@/lib/perf";
 
 let lenis: Lenis | null = null;
 
@@ -16,10 +15,11 @@ export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Native scrolling is cheaper and just as smooth on weak machines.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isLowPower()) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    // lerp, not duration: each wheel notch adds to one continuous glide. A fixed duration
+    // restarts its easing on every notch, which reads as small steps.
+    lenis = new Lenis({ lerp: 0.085 });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis?.raf(time * 1000);
     gsap.ticker.add(tick);

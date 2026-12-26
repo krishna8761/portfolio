@@ -100,6 +100,8 @@ export type Project = {
   media: Media;
   /** Optional photograph for grid cards; overrides the site thumbnail there only. */
   cardImage?: { src: string; alt: string; focus?: string };
+  /** Card parallax, for thumbnails with text near an edge: depth in %, and the side the zoom holds still. */
+  drift?: { depth?: number; from: string };
   live?: string;
   problem: string;
   interventions: { title: string; body: string }[];
@@ -161,6 +163,7 @@ export const projects: Project[] = [
       src: "/work/thumb/design-to-order-feature.jpg",
       alt: "Tula studio website: the Courtyard House feature, a dark oak library with a paper pendant lamp",
     },
+    drift: { from: "0%" },
     problem:
       "Interior studios spend their first meetings working out taste: flipping through references, guessing at budgets, chasing leads who went quiet after the proposal. The real design work starts a visit too late.",
     interventions: [
@@ -186,6 +189,7 @@ export const projects: Project[] = [
     scope: ["Review page on the restaurant's site", "AI-drafted reviews", "Manager email", "Call-back tracker"],
     summary: "A table code that turns happy guests into Google reviews, and unhappy ones into a call-back the next day.",
     media: { kind: "film", slug: "guest-reviews" },
+    drift: { depth: 5, from: "80%" },
     problem:
       "Happy guests mean to leave a review and forget. Unhappy ones say nothing at the table and write it on Google days later. And a manager pinged in the middle of service can't do anything about it anyway.",
     interventions: [
