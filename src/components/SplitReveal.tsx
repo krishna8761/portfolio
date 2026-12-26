@@ -37,6 +37,9 @@ export default function SplitReveal({ card, title, image, caption }: Props) {
             { xPercent: 0, rotateY: 0, duration: 0.8, ease: "power2.inOut" },
             0.05
           )
+          // Both halves scale about the seam, so the photo settles as one picture.
+          .fromTo(`.${s.photo}`, { scale: 1.18 }, { scale: 1, duration: 0.95 }, 0.05)
+          .fromTo(`.${s.card}`, { yPercent: 0 }, { yPercent: -14, duration: 0.6 }, 0)
           .to({}, { duration: 0.15 });
       });
     },

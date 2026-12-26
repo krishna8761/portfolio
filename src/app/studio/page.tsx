@@ -55,7 +55,7 @@ export default function Studio() {
 
       {/* Founder */}
       <section className={`${s.founder} section wrap grid`}>
-        <div className={`${s.portrait} media`} data-img>
+        <div className={`${s.portrait} media`} data-img data-depth="6">
           <Image src={founder.image.src} alt={founder.image.alt} fill sizes="(min-width: 900px) 33vw, 100vw" />
         </div>
         <div className={s.bio}>

@@ -13,7 +13,9 @@
 
 .frame img,
 .frame video {
-  transition: transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+  transform-origin: var(--from, 50%) 50%;
+  /* no transform transition: scroll drives it, and easing it again would make it lag */
+  transition: filter 1.2s var(--ease-out);
 }
 
 .portrait {
@@ -24,7 +26,7 @@
   aspect-ratio: 3 / 4;
 }
 
-/* Matches the desktop captures (16:9), so a site screen is never cropped */
+/* Matches the desktop captures (16:9); only the parallax margin is cropped */
 .landscape {
   aspect-ratio: 16 / 9;
 }

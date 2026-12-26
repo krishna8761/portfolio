@@ -13,7 +13,10 @@ const ratios = ["landscape"] as const;
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<(typeof filters)[number]>("All");
   const grid = useRef<HTMLDivElement>(null);
-  const shown = active === "All" ? projects : projects.filter((p) => p.disciplines.includes(active));
+  // Filtered cards are hidden, not removed: removing them would drop their scroll motion for good.
+  const isShown = (p: Project) => active === "All" || p.disciplines.includes(active);
+  // Shown cards first, so the staggered nth-child layout has no holes.
+  const ordered = [...projects.filter(isShown), ...projects.filter((p) => !isShown(p))];
 
   const choose = (f: (typeof filters)[number]) => {
     if (f === active) return;
@@ -48,8 +51,8 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
       </div>
 
       <div ref={grid} className={`${s.grid} grid`}>
-        {shown.map((p, i) => (
-          <div key={p.slug} className={s.cell}>
+        {ordered.map((p, i) => (
+          <div key={p.slug} className={s.cell} hidden={!isShown(p)}>
             <WorkCard project={p} ratio={ratios[i % ratios.length]} />
           </div>
         ))}

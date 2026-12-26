@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/site";
@@ -18,6 +19,8 @@ export default function WorkCard({ project, ratio = "portrait" }: Props) {
         className={`${s.frame} ${s[ratio]} media`}
         data-kind={project.media.kind}
         data-img
+        data-depth={project.drift?.depth ?? 7}
+        style={{ "--from": project.drift?.from } as CSSProperties}
       >
         {project.cardImage ? (
           <Image
