@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Studio",
+  title: "About the Studio & Founder",
   description:
     "Monark Studio designs and builds custom systems that ease your workflow, save time and increase profit, for businesses worldwide.",
   path: "/studio",

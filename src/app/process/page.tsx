@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Process",
+  title: "How We Build Custom Systems, Step by Step",
   description:
     "How a Monark engagement runs: Diagnose, Blueprint, Build, Launch, Run. What happens at each stage, what you receive and how long it takes.",
   path: "/process",

@@ -8,9 +8,9 @@ import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Capabilities",
+  title: "Custom CRM, Automation & Web Development",
   description:
-    "Custom systems and automation, lead capture and follow-up, and websites that sell, plus twelve everyday tasks your business can stop doing by hand.",
+    "Custom CRMs, client dashboards, workflow automation and websites, built around how your business works. See twelve tasks your team can stop doing by hand.",
   path: "/capabilities",
 });
 
