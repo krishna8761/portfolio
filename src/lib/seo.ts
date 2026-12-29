@@ -14,7 +14,7 @@ export function pageMeta({
   title,
   description,
   path,
-  image,
+  image = "/og.jpg",
 }: {
   title?: string;
   description: string;
@@ -34,8 +34,8 @@ export function pageMeta({
       title: ogTitle,
       description,
       locale: "en_US",
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: image }],
     },
-    twitter: { card: "summary_large_image", title: ogTitle, description, ...(image ? { images: [image] } : {}) },
+    twitter: { card: "summary_large_image", title: ogTitle, description, images: [image] },
   };
 }

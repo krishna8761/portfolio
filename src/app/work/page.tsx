@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Work",
+  title: "Custom Systems & Website Case Studies",
   description:
     "Selected work by Monark Studio: a live resort website, a restaurant review system, a client system for interior studios, and concept sites.",
   path: "/work",

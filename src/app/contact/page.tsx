@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = pageMeta({
-  title: "Book a call",
+  title: "Book a Free Discovery Call",
   description:
     "Book a free 20-minute discovery call with Monark Studio. Answer four quick questions, then pick a time that suits your timezone.",
   path: "/contact",

@@ -3,7 +3,9 @@ import { projects, thumbFor } from "@/content/site";
 import { abs } from "@/lib/seo";
 
 // Bump when content meaningfully changes; search engines use it to decide what to re-crawl.
-const UPDATED = new Date("2026-10-18");
+// Keep it honest: dates that never match real changes get ignored.
+const UPDATED = new Date("2026-12-29");
+const LEGAL = new Date("2026-12-23");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
@@ -18,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
   ];
   return [
-    ...routes.map((r) => ({ url: abs(r.path), lastModified: UPDATED, changeFrequency: r.changeFrequency, priority: r.priority })),
+    ...routes.map((r) => ({ url: abs(r.path), lastModified: r.path === "/privacy" || r.path === "/terms" ? LEGAL : UPDATED, changeFrequency: r.changeFrequency, priority: r.priority })),
     ...projects.map((p) => ({
       url: abs(`/work/${p.slug}`),
       lastModified: UPDATED,

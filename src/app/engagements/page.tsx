@@ -10,7 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMeta({
-  title: "Engagements",
+  title: "Pricing for Custom Systems & Websites",
   description:
     "Monark Studio pricing in USD: a $750 Diagnostic, fixed-price builds from $2,500 and monthly partnerships. Every price agreed before work starts.",
   path: "/engagements",
